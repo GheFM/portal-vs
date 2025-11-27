@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Gestão | Casos Encerrados</title>
+    <link rel="icon" href="../Images/Logo.ico" sizes="32x32">
+    <link rel="stylesheet" href="../CSS/style1.css"> 
+    <link rel="stylesheet" href="../CSS/style_encerrados.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-logo">
+                <a href="../Inicio/Index.html">
+                    <img src="../Images/Logo.png" alt="Logo">
+                </a>
+                <span>Portal de Gestão</span>
+            </div>
+
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="../Dashboard/Index.html">📊 Dashboard</a></li>
+                    <li><a href="../DenunciasAbertas/Index.html">📝 Denúncias Abertas</a></li>
+                    <li class="ativo"><a href="../Encerrados/Index.html">✅ Casos Encerrados</a></li>
+                    <li><a href="../MapasCalor/Index.html">🗺️ Mapas de Calor (Admin)</a></li>
+                    <li><a href="../GestaoUsuarios/Index.html">💼 Gestão de Usuários (Admin)</a></li>
+                    <li><a href="../Configuracoes/Index.html">⚙️ Configurações</a></li>
+                    <li><a href="../AcessoInterno/Login.html" id="btn-logout" class="logout">Sair</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="dashboard-main-content">
+            <header class="main-header">
+                <h1>Casos Encerrados</h1>
+                <div class="main-header-info">
+                    <span class="status-total">Total de Casos Encerrados: 35</span>
+                    <button class="botao-novo-ticket" disabled>Ver Relatórios</button>
+                </div>
+            </header>
+            
+            <!-- Lista de Casos Encerrados -->
+            <section class="tickets-list">
+                <!-- Cabeçalho da Tabela -->
+                <div class="ticket-header ticket-grid">
+                    <div>ID</div>
+                    <div>Status</div>
+                    <div>Assunto</div>
+                    <div>Prioridade</div>
+                    <div>Última Atualização</div>
+                    <div>Ações</div>
+                </div>
+
+                <!-- Caso 1 -->
+                <div class="ticket-item ticket-grid">
+                    <div data-label="ID">#0998</div>
+                    <div data-label="Status"><span class="status-tag status-encerrada">Encerrada</span></div>
+                    <div data-label="Assunto">Acompanhamento Finalizado - Acolhimento de Sucesso</div>
+                    <div data-label="Prioridade"><span class="prioridade-baixa">Baixa</span></div>
+                    <div data-label="Atualização">1 semana atrás</div>
+                    <div data-label="Ações"><a href="#" class="acao-abrir">Ver Detalhes</a></div>
+                </div>
+
+                <!-- Caso 2 -->
+                <div class="ticket-item ticket-grid">
+                    <div data-label="ID">#0997</div>
+                    <div data-label="Status"><span class="status-tag status-encerrada">Encerrada</span></div>
+                    <div data-label="Assunto">Acompanhamento Finalizado - Caso Resolvido</div>
+                    <div data-label="Prioridade"><span class="prioridade-media">Média</span></div>
+                    <div data-label="Atualização">2 semanas atrás</div>
+                    <div data-label="Ações"><a href="#" class="acao-abrir">Ver Detalhes</a></div>
+                </div>
+
+                <!-- Caso 3 -->
+                <div class="ticket-item ticket-grid">
+                    <div data-label="ID">#0996</div>
+                    <div data-label="Status"><span class="status-tag status-encerrada">Encerrada</span></div>
+                    <div data-label="Assunto">Acompanhamento Finalizado - Encerramento de Atendimento</div>
+                    <div data-label="Prioridade"><span class="prioridade-alta">Alta</span></div>
+                    <div data-label="Atualização">3 semanas atrás</div>
+                    <div data-label="Ações"><a href="#" class="acao-abrir">Ver Detalhes</a></div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,462 @@
+/* --- ESTILOS ESPECÍFICOS PARA A PÁGINA DE MAPAS E ESTATÍSTICAS --- */
+
+/* --- PAINEL DE FILTROS --- */
+.filtro-panel {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap; 
+}
+
+.filtro-panel label {
+    font-weight: bold;
+    color: #444;
+}
+
+.filtro-panel select {
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-right: 10px;
+}
+
+.botao-aplicar-filtro {
+    padding: 9px 15px;
+    background-color: #7a00b3; 
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.botao-aplicar-filtro:hover {
+    background-color: #5d0087;
+}
+
+.botao-exportar {
+    padding: 9px 15px;
+    background-color: #b300ff; 
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+/* --- GRÁFICOS E CARDS --- */
+.graficos-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.grafico-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.grafico-card h2 {
+    font-size: 20px;
+    color: #b300ff;
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+}
+
+.grafico-card.full-width {
+    grid-column: span 2;
+    min-height: 500px;
+}
+
+.placeholder-mapa img {
+    width: 100%;
+    height: auto;
+    max-height: 450px;
+    object-fit: contain;
+}
+
+.grafico-conteudo {
+    height: 100%;
+}
+
+.lista-dados {
+    list-style: disc;
+    padding-left: 20px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #333;
+}
+
+/* Simulação de Gráfico de Barras */
+.simulacao-barra {
+    display: flex;
+    align-items: flex-end;
+    height: 150px;
+    width: 100%;
+    gap: 5px;
+    border-left: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+    padding-left: 5px;
+}
+
+.simulacao-barra div {
+    border-radius: 3px 3px 0 0;
+    margin-bottom: -1px; 
+}
+
+/* --- MAPA --- */
+.mapbox {
+    width: 100%;
+    height: 100%;
+    max-height: 80vh;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+/* Responsividade para telas menores */
+@media screen and (max-width: 900px) {
+    .mapbox {
+        height: 60vh;
+    }
+
+    .graficos-container {
+        grid-template-columns: 1fr;
+    }
+
+    .grafico-card.full-width {
+        grid-column: span 1;
+        min-height: 300px;
+    }
+
+    .filtro-panel {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .mapbox {
+        height: 50vh;
+    }
+}
+
+/* --- RESPONSIVIDADE --- */
+@media screen and (max-width: 900px) {
+    .graficos-container {
+        grid-template-columns: 1fr;
+    }
+
+    .grafico-card.full-width {
+        grid-column: span 1;
+        min-height: 300px;
+    }
+    
+    .filtro-panel {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .mapbox {
+        height: 60vh;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .mapbox {
+        height: 50vh;
+    }
+}
+
+/* --- ADICIONANDO CORES E FONTES --- */
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #e0e0ff, #fff0ff);
+    color: var(--cor-texto);
+    min-height: 100vh;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- Ajustes no menu lateral --- */
+.dashboard-sidebar {
+    width: 250px;
+    background-color: #333;
+    color: white;
+    padding: 20px 0;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    margin-bottom: 30px;
+}
+
+.sidebar-logo img {
+    height: 40px;
+    margin-right: 10px;
+}
+
+.sidebar-logo span {
+    font-size: 18px;
+    font-weight: bold;
+    color: #b300ff;
+}
+
+.sidebar-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-menu li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: #ccc;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.sidebar-menu li a i {
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+/* Alteração no estilo do link ativo e os ícones */
+.sidebar-menu li a:hover,
+.sidebar-menu li.ativo a {
+    background-color: #444;
+    color: white;
+    border-left: 4px solid #7e57ff;
+}
+
+.sidebar-menu .logout {
+    color: #ff6b6b;
+    border-top: 1px solid #444;
+    margin-top: 20px;
+}
+
+.sidebar-menu .logout:hover {
+    background-color: #555;
+    color: #fff;
+    border-left: 4px solid #ff6b6b;
+}
+
+/* --- Ajustes nos cartões de resumo --- */
+.summary-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 cards lado a lado */
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s;
+    border-left: 5px solid #7e57ff;
+}
+
+.summary-card:hover {
+    transform: translateY(-3px);
+}
+
+.summary-card h3 {
+    font-size: 14px;
+    color: #888;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.card-number {
+    font-size: 36px;
+    font-weight: bold;
+    color: #7e57ff;
+    margin: 0;
+}
+
+.card-number.small-text {
+    font-size: 28px;
+}
+
+.summary-card .card-link {
+    display: block;
+    margin-top: 15px;
+    color: #7a00b3;
+    text-decoration: underline;
+    font-size: 13px;
+}
+
+/* --- Alteração no botão "Cadastrar" e outros botões --- */
+.botao-principal {
+    background: #7e57ff;
+    border: none;
+    padding: 12px 16px;
+    color: white;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.botao-principal:hover {
+    background: #5d35cc;
+    transform: scale(1.05);
+}
+
+.botao-secundario {
+    background: #ccc;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.botao-secundario:hover {
+    background: #999;
+    transform: scale(1.05);
+}
+
+/* --- Ajustes para o Feed de Atividade --- */
+.activity-feed {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.activity-feed h2 {
+    font-size: 20px;
+    color: #444;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.feed-list {
+    list-style: none;
+    padding: 0;
+}
+
+.feed-list li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #f0f0f0;
+    color: #333;
+}
+
+.feed-list li:last-child {
+    border-bottom: none;
+}
+
+.feed-time {
+    font-weight: bold;
+    color: #7e57ff;
+    margin-right: 10px;
+}
+
+/* --- Ajuste no layout do conteúdo principal --- */
+.dashboard-main-content {
+    flex-grow: 1;
+    padding: 30px;
+    background-color: #f9f9f9;
+}
+
+/* Header no Dashboard */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.main-header h1 {
+    color: #333;
+    font-size: 28px;
+    margin: 0;
+}
+
+.status-total {
+    font-size: 16px;
+    color: #666;
+    margin-right: 15px;
+}
+
+/* Resets para a responsividade */
+@media screen and (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .dashboard-sidebar {
+        width: 100%;
+        padding: 0;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar-logo {
+        justify-content: center;
+        margin: 15px 0;
+        padding: 0;
+    }
+
+    .sidebar-menu ul {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        border-top: 1px solid #444;
+    }
+
+    .sidebar-menu li {
+        border-bottom: none;
+    }
+
+    .sidebar-menu li a {
+        padding: 10px 15px;
+        border-left: none !important;
+    }
+
+    .sidebar-menu .logout {
+        display: none;
+    }
+
+    .dashboard-main-content {
+        padding: 20px 15px;
+    }
+
+    .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .main-header-info {
+        margin-top: 15px;
+    }
+}

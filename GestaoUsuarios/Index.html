@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal de Gestão | Gestão de Usuários</title>
+    <link rel="stylesheet" href="../CSS/style_dashboard.css">
+    <link rel="stylesheet" href="../CSS/style_gestao_usuarios.css">
+    <link rel="icon" href="../Images/Logo.ico">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="module" src="../JS/Auth.js"></script>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-logo">
+                <a href="../Inicio/Index.html">
+                    <img src="../Images/Logo.png" alt="Logo">
+                </a>
+                <span>Portal de Gestão</span>
+            </div>
+
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="../Dashboard/Index.html">📊 Dashboard</a></li>
+                    <li><a href="../DenunciasAbertas/Index.html">📝 Denúncias Abertas</a></li>
+                    <li><a href="../Encerrados/Index.html">✅ Casos Encerrados</a></li>
+                    <li><a href="../MapasCalor/Index.html">🗺️ Mapas de Calor (Admin)</a></li>
+                    <li class="ativo"><a href="../GestaoUsuarios/Index.html">💼 Gestão de Usuários (Admin)</a></li>
+                    <li><a href="../Configuracoes/Index.html">⚙️ Configurações</a></li>
+                    <li><a href="../AcessoInterno/Login.html" id="btn-logout" class="logout">Sair</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main-content">
+            <header class="main-header">
+                <h1>Gestão de Usuários</h1>
+                <p>Gerencie todos os usuários cadastrados no sistema.</p>
+            </header>
+
+            <!-- Summary Cards -->
+            <div class="summary-cards-grid">
+                <div class="summary-card">
+                    <h3>Total de Usuários</h3>
+                    <p id="total-usuarios" class="card-number">0</p>
+                </div>
+                <div class="summary-card">
+                    <h3>Ativos</h3>
+                    <p id="usuarios-ativos" class="card-number">0</p>
+                </div>
+                <div class="summary-card">
+                    <h3>Inativos</h3>
+                    <p id="usuarios-inativos" class="card-number">0</p>
+                </div>
+            </div>
+
+            <section class="cards-grid">
+                <!-- Cadastro Card -->
+                <div class="card form-card">
+                    <h2>Cadastrar Novo Usuário</h2>
+                    <form id="form-cadastro-usuario">
+                        <label for="nome">Nome Completo</label>
+                        <input type="text" id="nome" required>
+
+                        <label for="email">E-mail Corporativo</label>
+                        <input type="email" id="email" required>
+
+                        <label for="perfil">Perfil</label>
+                        <select id="perfil" required>
+                            <option value="Visualizador">Visualizador</option>
+                            <option value="Analista">Analista</option>
+                            <option value="Supervisor">Supervisor</option>
+                            <option value="RH">RH</option>
+                            <option value="Auditor">Auditor</option>
+                            <option value="Admin">Admin</option>
+                        </select>
+
+                        <div class="alerta-senha">
+                            A senha inicial será um código numérico gerado automaticamente.
+                        </div>
+
+                        <button class="botao-principal" type="submit">
+                            <i data-lucide="user-plus"></i> Cadastrar
+                        </button>
+
+                        <p id="feedback-mensagem"></p>
+                    </form>
+                </div>
+
+                <!-- Table Card -->
+                <div class="card table-card full-span">
+                    <h2>Lista de Usuários</h2>
+                    <table class="tabela-usuarios">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th>Perfil</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lista-usuarios-body">
+                            <tr><td colspan="6">Carregando usuários...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div id="modal-editar" class="modal-overlay">
+        <div class="modal-content">
+            <div class="flex justify-between items-start modal-header">
+                <h3 class="text-xl font-bold" id="modal-editar-titulo">Editar Usuário</h3>
+                <button id="btn-fechar-modal" class="close-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <form id="form-editar-usuario" class="modal-form">
+                <label for="editar-nome">Nome</label>
+                <input type="text" id="editar-nome" required>
+
+                <label for="editar-email">E-mail</label>
+                <input type="email" id="editar-email" required>
+
+                <label for="editar-perfil">Perfil</label>
+                <select id="editar-perfil" required>
+                    <option value="Visualizador">Visualizador</option>
+                    <option value="Analista">Analista</option>
+                    <option value="Supervisor">Supervisor</option>
+                    <option value="RH">RH</option>
+                    <option value="Auditor">Auditor</option>
+                    <option value="Admin">Admin</option>
+                    <option value="Super Admin">Super Admin</option>
+                </select>
+
+                <label for="editar-status">Status</label>
+                <select id="editar-status" required>
+                    <option value="Ativo">Ativo</option>
+                    <option value="Inativo">Inativo</option>
+                </select>
+
+                <p id="editar-feedback" class="mt-4 text-sm"></p>
+
+                <div class="modal-buttons">
+                    <button type="button" class="botao-secundario" id="btn-cancelar-edicao">Cancelar</button>
+                    <button type="submit" class="botao-principal">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="../JS/Gestao_usuarios.js"></script>
+</body>
+</html>

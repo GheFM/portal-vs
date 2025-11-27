@@ -1,0 +1,211 @@
+.navbar, .dashboard-sidebar {
+    display: none;
+}
+
+.view-header {
+    background-color: #333;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid #b300ff;
+}
+
+.view-header .voltar-dashboard {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.view-header .voltar-dashboard:hover {
+    color: white;
+}
+
+.view-user-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px;
+}
+
+.view-user-info .logout {
+    color: #ff6b6b;
+    text-decoration: none;
+}
+
+.ticket-view-container {
+    padding: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.ticket-header-detalhe {
+    margin-bottom: 25px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.ticket-header-detalhe h1 {
+    color: #b300ff;
+    font-size: 32px;
+    margin: 0 0 10px 0;
+}
+
+.status-info {
+    font-size: 16px;
+    color: #666;
+}
+
+.status-tag, .prioridade-alta, .prioridade-media, .prioridade-baixa {
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+.ticket-body-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+
+.ticket-details-box {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.ticket-details-box h2 {
+    color: #444;
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.detail-group {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px dashed #f0f0f0;
+}
+
+.detail-group strong {
+    display: block;
+    color: #b300ff;
+    margin-bottom: 5px;
+}
+
+.relato-texto {
+    background-color: #fff8e1;
+    border-left: 5px solid #ffcc00;
+    padding: 10px;
+    border-radius: 5px;
+    font-style: italic;
+    color: #333;
+}
+
+.action-card, .history-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+.action-card h3, .history-card h3 {
+    color: #7a00b3;
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+.action-card label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.action-card select, .action-card textarea {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+
+.action-card textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.botao-salvar-acao {
+    width: 100%;
+    padding: 10px;
+    background-color: #b300ff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.botao-salvar-acao:hover {
+    background-color: #8000b3;
+}
+
+.history-item {
+    padding: 8px 0;
+    border-bottom: 1px dashed #f0f0f0;
+    font-size: 14px;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+@media screen and (max-width: 900px) {
+    .ticket-body-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    
+    .ticket-body-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .view-header {
+        flex-direction: column;
+        padding: 15px 15px;
+    }
+
+    .view-header .voltar-dashboard {
+        margin-bottom: 10px;
+        font-size: 15px;
+    }
+
+    .view-user-info {
+        gap: 10px;
+        font-size: 13px;
+    }
+
+    .ticket-view-container {
+        padding: 20px 15px;
+    }
+    
+    .ticket-header-detalhe h1 {
+        font-size: 24px;
+    }
+    
+    .ticket-details-box h2 {
+        font-size: 20px;
+    }
+}

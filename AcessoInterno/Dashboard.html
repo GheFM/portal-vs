@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Acesso Permitido</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .main-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .loading-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading -->
+    <div id="loadingScreen" class="loading-screen">
+        <div id="loadingIndicator" class="flex items-center space-x-2 text-purple-600">
+            <svg class="animate-spin h-6 w-6 text-purple-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span>A verificar autenticação...</span>
+        </div>
+        <div id="errorDisplay" class="hidden mt-4 p-4 bg-red-100 text-red-700 rounded-lg max-w-md text-center"></div>
+    </div>
+
+    <!-- Conteúdo -->
+    <div id="dashboardContent" class="main-content min-h-screen p-4 md:p-8">
+        <header class="flex justify-between items-center pb-6 border-b border-gray-200 mb-6">
+            <h1 class="text-3xl font-bold text-gray-800">Dashboard Principal</h1>
+
+            <div class="flex items-center space-x-4">
+                <span id="userEmail" class="text-sm text-gray-600 font-medium bg-gray-100 p-2 rounded-lg"></span>
+                <button id="logoutButton" class="px-4 py-2 bg-red-500 text-white font-semibold rounded-lg shadow-md hover:bg-red-600 transition">
+                    Sair
+                </button>
+            </div>
+        </header>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+                <h2 class="text-xl font-semibold text-purple-600 mb-2">Relatórios</h2>
+                <p class="text-gray-600">Acesso a relatórios gerenciais.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+                <h2 class="text-xl font-semibold text-purple-600 mb-2">Configurações</h2>
+                <p class="text-gray-600">Gerir perfis e configurações.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+                <h2 class="text-xl font-semibold text-purple-600 mb-2">Notificações</h2>
+                <p class="text-gray-600">Alertas importantes do sistema.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Firebase -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+        const firebaseConfig = {
+  apiKey: "AIzaSyBjpm077oYrBKGQZrAlCMZHHp_wOU7rGiY",
+  authDomain: "portalvsprod.firebaseapp.com",
+  projectId: "portalvsprod",
+  storageBucket: "portalvsprod.firebasestorage.app",
+  messagingSenderId: "817838500416",
+  appId: "1:817838500416:web:2e4cb2587e4b285ffa8da5",
+  measurementId: "G-VD7PC38LG5"
+        };
+
+        // DOM
+        const loadingScreen = document.getElementById('loadingScreen');
+        const errorDisplay = document.getElementById('errorDisplay');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        const dashboardContent = document.getElementById('dashboardContent');
+        const logoutButton = document.getElementById('logoutButton');
+        const userEmailSpan = document.getElementById('userEmail');
+
+        function redirectToLogin() {
+            window.location.href = "./login.html";
+        }
+
+        function handleAuthState(user) {
+            loadingIndicator.classList.add('hidden');
+
+            if (user && !user.isAnonymous) {
+                userEmailSpan.textContent = user.email || user.uid;
+
+                loadingScreen.style.display = 'none';
+                dashboardContent.style.display = 'block';
+
+                setTimeout(() => dashboardContent.style.opacity = 1, 10);
+            } else {
+                redirectToLogin();
+            }
+        }
+
+        // Inicialização
+        try {
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+
+            onAuthStateChanged(auth, (user) => {
+                handleAuthState(user);
+            });
+
+            logoutButton.addEventListener('click', () => {
+                signOut(auth).then(() => redirectToLogin());
+            });
+
+        } catch (e) {
+            errorDisplay.textContent = "Erro crítico ao iniciar Firebase: " + e.message;
+            errorDisplay.classList.remove("hidden");
+            loadingIndicator.classList.add("hidden");
+        }
+    </script>
+</body>
+</html>

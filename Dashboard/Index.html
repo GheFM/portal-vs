@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Gestão | Dashboard</title>
+    <link rel="icon" href="../Images/Logo.ico" sizes="32x32">
+    <link rel="stylesheet" href="../CSS/style1.css">
+    <link rel="stylesheet" href="../CSS/style_dashboard.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-logo">
+                <a href="../Inicio/Index.html">
+                    <img src="../Images/Logo.png" alt="Logo">
+                </a>
+                <span>Portal de Gestão</span>
+            </div>
+
+            <nav class="sidebar-menu">
+                <ul>
+                    <li class="ativo"><a href="../Dashboard/Index.html">📊 Dashboard</a></li>
+                    <li><a href="../DenunciasAbertas/Index.html">📝 Denúncias Abertas</a></li>
+                    <li><a href="../Encerrados/Index.html">✅ Casos Encerrados</a></li>
+                    <li><a href="../MapasCalor/Index.html">🗺️ Mapas de Calor (Admin)</a></li>
+                    <li><a href="../GestaoUsuarios/Index.html">💼 Gestão de Usuários (Admin)</a></li>
+                    <li><a href="../Configuracoes/Index.html">⚙️ Configurações</a></li>
+                    <li><a href="../AcessoInterno/Login.html" id="btn-logout" class="logout">Sair</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="dashboard-main-content">
+            <header class="main-header">
+                <h1>Bem-vindo(a), <span id="nome-usuario">[Nome do Usuário]</span>!</h1>
+<div class="main-header-info">
+    <span class="status-total">Último Login: <span id="ultimo-login">[Último Login]</span></span>
+</div>
+            </header>
+            
+            <section class="summary-cards-grid">
+                
+                <div class="summary-card card-destaque">
+                    <h3>⚠️ Casos Novos na Última Hora</h3>
+                    <p class="card-number">2</p>
+                    <a href="../DenunciasAbertas/index.html" class="card-link">Ver Tickets</a>
+                </div>
+
+                <div class="summary-card">
+                    <h3>📝 Total de Denúncias Abertas</h3>
+                    <p class="card-number">2</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>✅ Casos Encerrados (Mês)</h3>
+                    <p class="card-number">1</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>⏳ Tempo Médio de Resposta</h3>
+                    <p class="card-number small-text">1 hr e 30 min</p>
+                </div>
+
+            </section>
+            
+            <section class="activity-feed">
+                <h2>Atividade Recente</h2>
+                <ul class="feed-list">
+                    <li><span class="feed-time">16:20</span> - **#1005** aberto (Prioridade Alta) via App.</li>
+                    <li><span class="feed-time">16:15</span> - Usuário [Nome] adicionou nota ao ticket **#1002**.</li>
+                    <li><span class="feed-time">15:50</span> - Ticket **#0998** movido para Encerrado.</li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>

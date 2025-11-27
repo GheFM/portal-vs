@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Gestão | Denúncias Abertas</title>
+    <link rel="icon" href="../Images/Logo.ico" sizes="32x32">
+    <link rel="stylesheet" href="../CSS/style1.css"> 
+    <link rel="stylesheet" href="../CSS/style_denuncias.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-logo">
+                <a href="../Inicio/Index.html">
+                    <img src="../Images/Logo.png" alt="Logo">
+                </a>
+                <span>Portal de Gestão</span>
+            </div>
+
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="../Dashboard/Index.html">📊 Dashboard</a></li>
+                    <li class="ativo"><a href="../DenunciasAbertas/Index.html">📝 Denúncias Abertas</a></li>
+                    <li><a href="../Encerrados/Index.html">✅ Casos Encerrados</a></li>
+                    <li><a href="../MapasCalor/Index.html">🗺️ Mapas de Calor (Admin)</a></li>
+                    <li><a href="../GestaoUsuarios/Index.html">💼 Gestão de Usuários (Admin)</a></li>
+                    <li><a href="../Configuracoes/Index.html">⚙️ Configurações</a></li>
+                    <li><a href="../AcessoInterno/Login.html" id="btn-logout" class="logout">Sair</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="dashboard-main-content">
+            <header class="main-header">
+                <h1>Denúncias Abertas (Tickets)</h1>
+                <div class="main-header-info">
+                    <span class="status-total">Total de Casos: 42</span>
+                    <button class="botao-novo-ticket">+ Novo Ticket Manual</button>
+                </div>
+            </header>
+            
+            <section class="tickets-list">
+                <div class="ticket-header ticket-grid">
+                    <div>ID</div>
+                    <div>Status</div>
+                    <div>Assunto</div>
+                    <div>Prioridade</div>
+                    <div>Última Atualização</div>
+                    <div>Ações</div>
+                </div>
+
+                <div class="ticket-item ticket-grid">
+                    <div data-label="ID">#1001</div>
+                    <div data-label="Status"><span class="status-tag status-nova">Nova</span></div>
+                    <div data-label="Assunto">Pedido de Acolhimento - Risco Imediato</div>
+                    <div data-label="Prioridade"><span class="prioridade-alta">Alta</span></div>
+                    <div data-label="Atualização">02 min atrás</div>
+                    <div data-label="Ações"><a href="../VizualizarTicket/Index.html" class="acao-abrir">Abrir</a></div>
+                </div>
+
+                 <div class="ticket-item ticket-grid">
+                    <div data-label="ID">#1002</div>
+                    <div data-label="Status"><span class="status-tag status-andamento">Em Andamento</span></div>
+                    <div data-label="Assunto">Solicitação de Dados - ONG Parceira</div>
+                    <div data-label="Prioridade"><span class="prioridade-media">Média</span></div>
+                    <div data-label="Atualização">1 dia atrás</div>
+                    <div data-label="Ações"><a href="#" class="acao-abrir">Abrir</a></div>
+                </div>
+                
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>

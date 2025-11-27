@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket #1001 - Pedido de Acolhimento</title>
+    <link rel="icon" href="../Images/Logo.ico" sizes="32x32">
+    <link rel="stylesheet" href="../CSS/style1.css"> 
+    <link rel="stylesheet" href="../CSS/style_dashboard.css">
+    <link rel="stylesheet" href="../CSS/style_ticket_view.css">
+</head>
+<body>
+
+    <header class="view-header">
+        <a href="../Dashboard/index.html" class="voltar-dashboard">
+            ← Voltar para Denúncias Abertas
+        </a>
+        <div class="view-user-info">
+            <span>Usuário: [Nome do Funcionário]</span>
+            <a href="../AcessoInterno/login.html" class="logout">Sair</a>
+        </div>
+    </header>
+
+    <div class="ticket-view-container">
+        
+        <div class="ticket-header-detalhe">
+            <h1>Ticket #1001: Pedido de Acolhimento - Risco Imediato</h1>
+            <div class="status-info">
+                Status Atual: <span class="status-tag status-nova">Nova</span>
+                Prioridade: <span class="prioridade-alta">Alta</span>
+            </div>
+        </div>
+        
+        <div class="ticket-body-grid">
+            
+            <section class="ticket-details-box">
+                <h2>Detalhes da Denúncia Anônima</h2>
+                
+                <div class="detail-group">
+                    <strong>Data e Hora:</strong>
+                    <p>23/11/2025 às 15:45 (07 minutos atrás)</p>
+                </div>
+
+                <div class="detail-group">
+                    <strong>Fonte:</strong>
+                    <p>App Disfarçado</p>
+                </div>
+
+                <div class="detail-group">
+                    <strong>Geolocalização (Aproximada):</strong>
+                    <p>Rua Exemplo, 123 - Bairro Tal, São Paulo/SP (Coordenadas [xx.xxx, yy.yyy])</p>
+                </div>
+
+                <div class="detail-group">
+                    <strong>Relato:</strong>
+                    <p class="relato-texto">
+                        "Estou com muito medo. Meu parceiro chegou em casa alcoolizado e me ameaçou. Consegui apertar o botão de emergência sem que ele percebesse. Preciso de um local seguro ou ajuda imediata. Não posso falar ao telefone."
+                    </p>
+                </div>
+
+                <div class="detail-group">
+                    <strong>Anexos:</strong>
+                    <p>Nenhum</p>
+                </div>
+            </section>
+
+            <aside class="ticket-actions-panel">
+                
+                <div class="action-card">
+                    <h3>Painel de Ação</h3>
+                    <form action="/update_ticket/1001" method="POST">
+                        <label for="status">Mudar Status:</label>
+                        <select id="status" name="status">
+                            <option value="nova">Nova</option>
+                            <option value="andamento" selected>Em Atendimento</option>
+                            <option value="encerrada">Encerrada</option>
+                        </select>
+                        
+                        <label for="prioridade">Mudar Prioridade:</label>
+                        <select id="prioridade" name="prioridade">
+                            <option value="alta">Alta</option>
+                            <option value="media">Média</option>
+                            <option value="baixa">Baixa</option>
+                        </select>
+                        
+                        <label for="nota">Adicionar Nota/Atualização:</label>
+                        <textarea id="nota" name="nota" placeholder="Registro de ação, contato com autoridades, etc."></textarea>
+                        
+                        <button type="submit" class="botao-salvar-acao">Salvar Ações</button>
+                    </form>
+                </div>
+
+                <div class="history-card">
+                    <h3>Histórico de Interação</h3>
+                    <div class="history-item">
+                        <strong>15:52</strong> - Status alterado de NOVA para EM ATENDIMENTO por [Nome do Usuário].
+                    </div>
+                    <div class="history-item">
+                        <strong>15:45</strong> - Ticket Aberto via App. Geolocalização registrada.
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+    </div>
+
+</body>
+</html>

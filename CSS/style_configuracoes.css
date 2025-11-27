@@ -1,0 +1,110 @@
+.config-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 30px;
+}
+
+.config-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    height: fit-content;
+}
+
+.config-card h2 {
+    font-size: 20px;
+    color: #b300ff;
+    margin-top: 0;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.config-card label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #444;
+}
+
+.config-card input[type="text"],
+.config-card input[type="email"],
+.config-card input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    background-color: #f9f9f9;
+}
+
+.config-card input:disabled {
+    background-color: #eee;
+    color: #777;
+}
+
+.botao-salvar {
+    width: 100%;
+    padding: 10px;
+    margin-top: 30px;
+    background-color: #b300ff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.botao-salvar:hover {
+    background-color: #8000b3;
+}
+
+.admin-card {
+    grid-column: span 2;
+    border-top: 4px solid #ff0000;
+}
+
+.admin-notice {
+    color: #cc0000;
+    font-weight: bold;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #fff0f0;
+    border-radius: 5px;
+}
+
+.checkbox-group {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.checkbox-group label {
+    margin: 0 0 0 10px;
+    font-weight: normal;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: auto;
+    height: 18px;
+}
+
+.help-text {
+    font-size: 12px;
+    color: #999;
+    margin-left: 28px;
+    margin-top: 5px;
+}
+
+@media screen and (max-width: 800px) {
+    .config-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .admin-card {
+        grid-column: span 1;
+    }
+}

@@ -1,0 +1,117 @@
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f7f9fc;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .login-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-logo {
+            margin-bottom: 20px;
+        }
+
+        .login-logo img {
+            max-width: 150px;
+            height: auto;
+        }
+
+        .login-container h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1em;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #b300ff;
+            box-shadow: 0 0 0 3px rgba(179, 0, 255, 0.2);
+            outline: none;
+        }
+
+        /* Container para o campo de senha e o ícone */
+        .password-container {
+            position: relative;
+        }
+
+        #toggle-senha {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #999;
+            z-index: 10;
+        }
+        #toggle-senha:hover {
+            color: #b300ff;
+        }
+
+        /* Botão de Login */
+        .btn-login {
+            background-color: #b300ff; /* Roxo principal */
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-top: 20px;
+            width: 100%;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .btn-login:hover {
+            background-color: #7a00b3;
+        }
+        
+        .btn-login:active {
+            transform: scale(0.99);
+        }
+
+        /* Mensagem de Erro/Status */
+        #mensagem-erro {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            color: red;
+            background-color: #ffeaea;
+            opacity: 0; /* Inicia escondido */
+            transition: opacity 0.3s;
+        }

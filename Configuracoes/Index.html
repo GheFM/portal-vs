@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Gestão | Configurações</title>
+    <link rel="icon" href="../Images/Logo.ico" sizes="32x32">
+    <link rel="stylesheet" href="../CSS/style1.css"> 
+    <link rel="stylesheet" href="../CSS/style_dashboard.css">
+    <link rel="stylesheet" href="../CSS/style_configuracoes.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-logo">
+                <a href="../Inicio/Index.html">
+                    <img src="../Images/Logo.png" alt="Logo">
+                </a>
+                <span>Portal de Gestão</span>
+            </div>
+
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="../Dashboard/Index.html">📊 Dashboard</a></li>
+                    <li><a href="../DenunciasAbertas/Index.html">📝 Denúncias Abertas</a></li>
+                    <li><a href="../CasosEncerrados/Index.html">✅ Casos Encerrados</a></li>
+                    <li><a href="../MapasCalor/Index.html">🗺️ Mapas de Calor (Admin)</a></li>
+                    <li><a href="../GestaoUsuarios/Index.html">💼 Gestão de Usuários (Admin)</a></li>
+                    <li class="ativo"><a href="../Configuracoes/Index.html">⚙️ Configurações</a></li>
+                    <li><a href="../AcessoInterno/Login.html" id="btn-logout" class="logout">Sair</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="dashboard-main-content">
+            <header class="main-header">
+                <h1>Configurações do Usuário e Sistema</h1>
+            </header>
+            
+            <div class="config-grid">
+                
+                <section class="config-card">
+                    <h2>Informações do Perfil</h2>
+                    <form>
+                        <label for="nome">Nome Completo:</label>
+                        <input type="text" id="nome" value="[Nome do Usuário Atual]">
+
+                        <label for="email">E-mail Corporativo:</label>
+                        <input type="email" id="email" value="usuario@sistema.com" disabled>
+                        
+                        <label for="cargo">Cargo/Função:</label>
+                        <input type="text" id="cargo" value="Gestor de Acolhimento" disabled>
+
+                        <button type="submit" class="botao-salvar">Salvar Informações</button>
+                    </form>
+                </section>
+
+                <section class="config-card">
+                    <h2>Segurança (Alterar Senha)</h2>
+                    <form>
+                        <label for="senha_atual">Senha Atual:</label>
+                        <input type="password" id="senha_atual" required>
+
+                        <label for="nova_senha">Nova Senha:</label>
+                        <input type="password" id="nova_senha" required>
+
+                        <label for="confirma_senha">Confirmar Nova Senha:</label>
+                        <input type="password" id="confirma_senha" required>
+
+                        <button type="submit" class="botao-salvar">Mudar Senha</button>
+                    </form>
+                </section>
+
+                <section class="config-card admin-card">
+                    <h2>Configurações do Sistema</h2>
+                    <p class="admin-notice">Acesso restrito a administradores.</p>
+                    <form>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="anonimato" checked>
+                            <label for="anonimato">Garantir anonimato forçado</label>
+                            <p class="help-text">Desabilitar este item pode expor dados de denúncias.</p>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="notificacoes">
+                            <label for="notificacoes">Receber notificações de novas denúncias</label>
+                        </div>
+
+                        <button type="submit" class="botao-salvar">Salvar Configurações</button>
+                    </form>
+                </section>
+                
+            </div>
+            
+        </main>
+    </div>
+
+</body>
+</html>
